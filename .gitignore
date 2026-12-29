@@ -22,5 +22,6 @@ logs/
 .env
 .env.*
 
-# Исходный парсер: отдельный репозиторий ai-academy-bish/mashina-kg-parser
+# Парсеры хранятся только локально
 mashina-kg-parser/
+mashina-bishkek-parser/
