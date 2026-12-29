@@ -1,0 +1,56 @@
+[project]
+name = "mashina-bishkek-parser"
+version = "1.0.0"
+description = "mashina.kg scraper: every vehicle for sale in Bishkek"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+    # mashina.kg's JSON API is not behind a challenge — plain HTTP is enough
+    "requests>=2.31",
+    # configuration
+    "pyyaml>=6.0",
+    # logging & progress
+    "rich>=13.7",
+    # dataset packaging
+    "datasets>=2.19",
+    "pyarrow>=15.0",
+    "pillow>=10.0",          # image size + perceptual hash (webp support built in)
+    "huggingface-hub>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+mashina = "mashina_parser.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mashina_parser*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

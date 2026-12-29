@@ -1,0 +1,26 @@
+# Окружения и кэш
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Данные: большие, содержат телефоны и имена продавцов
+data/
+data_*/
+hf_dataset/
+hf_dataset_*/
+*.jsonl
+*.parquet
+logs/
+*.log
+
+# Секреты
+.env
+.env.*
+
+# Исходный парсер: отдельный репозиторий ai-academy-bish/mashina-kg-parser
+mashina-kg-parser/

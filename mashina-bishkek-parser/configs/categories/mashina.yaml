@@ -1,0 +1,175 @@
+# Taxonomy for mashina.kg — the whole board: 39 leaf categories in 7 sections.
+#
+# Generated with `make categories` from the live tree (2026-11), then curated:
+# the `attributes` block below is hand-made — synonyms collapsed, kinds pinned,
+# English descriptions written. Re-running `make categories ... FORCE=1` keeps
+# every attribute entry here and only appends slugs it has not seen.
+#
+# Two classification axes per leaf:
+#   section — car | commercial | spec | moto | parts | services | buy
+#   deal    — sale (an offer to sell) | service (a service offered) | buy (a wanted ad)
+# Behaviour flags:
+#   catalog     — titles are composed from the make → model catalog; the parser
+#                 recovers make / model from them (see parsers/vehicle.py)
+#   generations — the catalog also has generations (passenger cars only, today)
+#   specs       — the `characteristic` endpoint serves a technical spec
+#
+# A run config picks leaves by section/deal (`scope:`); nothing here is run-specific.
+
+vertical: mashina
+title: "Kyrgyzstan vehicle marketplace"
+site_path: /
+guide: docs/mashina_dataset.md
+
+categories:
+  # -- passenger cars ------------------------------------------------- (~55 k ads)
+  1:  {section: car, deal: sale, slug: car, name: "Легковые", name_en: "Passenger Cars", catalog: true, generations: true, specs: true}
+
+  # -- commercial vehicles (parent 16) --------------------------------- (~3 k)
+  2:  {section: commercial, deal: sale, slug: light_commercial, name: "Легкие коммерческие", name_en: "Light Commercial Vehicles", parent_id: 16, catalog: true}
+  5:  {section: commercial, deal: sale, slug: trucks, name: "Грузовики", name_en: "Trucks", parent_id: 16, catalog: true}
+  3:  {section: commercial, deal: sale, slug: tractors, name: "Тягачи", name_en: "Tractor Units", parent_id: 16, catalog: true}
+  4:  {section: commercial, deal: sale, slug: trailers, name: "Прицепы", name_en: "Trailers", parent_id: 16, catalog: true}
+  6:  {section: commercial, deal: sale, slug: buses, name: "Автобусы", name_en: "Buses", parent_id: 16, catalog: true}
+
+  # -- special machinery (parent 17) ----------------------------------- (~700)
+  8:  {section: spec, deal: sale, slug: cranes, name: "Автокраны", name_en: "Mobile Cranes", parent_id: 17, catalog: true}
+  9:  {section: spec, deal: sale, slug: bulldozers, name: "Бульдозеры", name_en: "Bulldozers", parent_id: 17, catalog: true}
+  10: {section: spec, deal: sale, slug: loaders, name: "Автопогрузчики", name_en: "Forklifts", parent_id: 17, catalog: true}
+  11: {section: spec, deal: sale, slug: excavators, name: "Экскаваторы", name_en: "Excavators", parent_id: 17, catalog: true}
+  12: {section: spec, deal: sale, slug: agricultural, name: "Сельхоз-техника", name_en: "Agricultural Machinery", parent_id: 17, catalog: true}
+  13: {section: spec, deal: sale, slug: utility, name: "Коммунальная техника", name_en: "Municipal Vehicles", parent_id: 17, catalog: true}
+  14: {section: spec, deal: sale, slug: self_loaders, name: "Самопогрузчики", name_en: "Self-Loading Vehicles", parent_id: 17, catalog: true}
+  15: {section: spec, deal: sale, slug: construction, name: "Строительная техника", name_en: "Construction Equipment", parent_id: 17, catalog: true}
+
+  # -- motorcycles & powersports (parent 18) --------------------------- (~700)
+  # `specs: true` because the schema has `modification`; the endpoint answers for
+  # some models only (404 otherwise — remembered, never asked twice). The schema of
+  # 20 lists `generation` too, but its option list is empty (2026-11): no generations.
+  20: {section: moto, deal: sale, slug: motorcycles, name: "Мотоциклы", name_en: "Motorcycles", parent_id: 18, catalog: true, specs: true}
+  21: {section: moto, deal: sale, slug: buggies, name: "Багги", name_en: "Buggies", parent_id: 18, catalog: true, specs: true}
+  22: {section: moto, deal: sale, slug: atvs, name: "Квадроциклы", name_en: "ATVs", parent_id: 18, catalog: true, specs: true}
+  23: {section: moto, deal: sale, slug: scooters, name: "Мопеды и скутеры", name_en: "Mopeds & Scooters", parent_id: 18, catalog: true, specs: true}
+  24: {section: moto, deal: sale, slug: karting, name: "Картинг", name_en: "Go-Karts", parent_id: 18, catalog: true, specs: true}
+  26: {section: moto, deal: sale, slug: snowmobiles, name: "Снегоходы", name_en: "Snowmobiles", parent_id: 18, catalog: true, specs: true}
+
+  # -- parts & accessories (parent 7) ---------------------------------- (~29 k)
+  # Free-text titles ("диски", "лобовое стекло"): no catalog matching. make /
+  # model / generation come only from the attributes the seller filled in.
+  30: {section: parts, deal: sale, slug: parts_supplies, name: "Запчасти и расходники", name_en: "Spare Parts & Consumables", parent_id: 7}
+  31: {section: parts, deal: sale, slug: tires, name: "Шины", name_en: "Tires", parent_id: 7}
+  32: {section: parts, deal: sale, slug: wheels, name: "Диски", name_en: "Rims", parent_id: 7}
+  33: {section: parts, deal: sale, slug: accessories, name: "Аксессуары и мультимедиа", name_en: "Accessories & Multimedia", parent_id: 7}
+  34: {section: parts, deal: sale, slug: oils_chemicals, name: "Масла и автохимия", name_en: "Oils & Car Chemicals", parent_id: 7}
+  35: {section: parts, deal: sale, slug: cars_for_parts, name: "Авто на запчасти", name_en: "Cars for Parts", parent_id: 7}
+  36: {section: parts, deal: sale, slug: commercial_parts, name: "Запчасти на коммерческие", name_en: "Commercial Vehicle Parts", parent_id: 7}
+  37: {section: parts, deal: sale, slug: license_plates, name: "Госномера", name_en: "License Plates", parent_id: 7}
+
+  # -- services (parent 28) -------------------------------------------- (~1.4 k)
+  41: {section: services, deal: service, slug: towtruck, name: "Эвакуаторы", name_en: "Tow Trucks", parent_id: 28}
+  29: {section: services, deal: service, slug: tuning, name: "Тюнинг и оборудование", name_en: "Tuning & Equipment", parent_id: 28}
+  38: {section: services, deal: service, slug: painter, name: "Кузовщики и маляры", name_en: "Bodywork & Painting", parent_id: 28}
+  25: {section: services, deal: service, slug: repair, name: "СТО и ремонт", name_en: "Car Service & Repair", parent_id: 28}
+  19: {section: services, deal: service, slug: taxi, name: "Такси", name_en: "Taxi", parent_id: 28}
+  44: {section: services, deal: service, slug: other, name: "Другое", name_en: "Other", parent_id: 28}
+  39: {section: services, deal: service, slug: transportation, name: "Портер, грузовые перевозки", name_en: "Porter & Cargo Transportation", parent_id: 28}
+  42: {section: services, deal: service, slug: rental, name: "Аренда", name_en: "Rental", parent_id: 28}
+  43: {section: services, deal: service, slug: keys, name: "Ключи", name_en: "Keys", parent_id: 28}
+  27: {section: services, deal: service, slug: washing, name: "Мойка и уход", name_en: "Car Wash & Care", parent_id: 28}
+
+  # -- wanted ads ------------------------------------------------------ (~400)
+  # «Куплю» is inactive in the site's menu but still holds live ads: buyers, not
+  # sellers. Kept as its own deal so it never pollutes a price analysis.
+  40: {section: buy, deal: buy, slug: buy, name: "Куплю", name_en: "Wanted"}
+
+# ---------------------------------------------------------------------------
+# attribute slug -> column / kind / description (embedded in the dataset).
+#
+# kinds: int | float | bool | text | list (of strings) | mileage | market | json
+# Columns make / model / generation / modification / region / city / phones / vin /
+# license_plate / video_url feed core listing fields; everything else becomes its
+# own column. Synonyms share a column (fuel_type & fuel_c -> fuel); the first
+# non-null value wins. A slug not listed here still arrives, normalised.
+# ---------------------------------------------------------------------------
+attributes:
+  # vehicle identity
+  make:            {column: make, kind: text, label_ru: "Марка", description: "Manufacturer as the seller selected it"}
+  model:           {column: model, kind: text, label_ru: "Модель", description: "Model as the seller selected it (parts; vehicles get it from the catalog)"}
+  generation:      {column: generation, kind: text, label_ru: "Поколение", description: "Generation, full catalog name"}
+  modification:    {column: modification, kind: text, label_ru: "Модификация", description: "Engine / trim from the catalog, e.g. «2.5 AT (181 л.с.)»"}
+  series:          {column: series, kind: text, label_ru: "Серия", description: "Catalog series"}
+  Equipment_name:  {column: equipment_name, kind: text, label_ru: "Название комплектации", description: "Name of the equipment / configuration (special machinery)"}
+  year:            {column: year, kind: int, label_ru: "Год выпуска", description: "Year of manufacture"}
+
+  # body & drivetrain — synonyms collapse across sections
+  body_type:       {column: body_type, kind: text, label_ru: "Кузов", description: "Body type (седан, внедорожник 5 дв., самосвал, …)"}
+  fuel_type:       {column: fuel, kind: text, label_ru: "Топливо", description: "Fuel: бензин, дизель, гибрид, электро, газ"}
+  fuel_c:          {column: fuel, kind: text, label_ru: "Топливо", description: "Fuel (commercial / special machinery spelling of the same attribute)"}
+  drive_type:      {column: drive, kind: text, label_ru: "Привод", description: "Drive: передний, задний, полный"}
+  drive_type_c:    {column: drive, kind: text, label_ru: "Привод", description: "Drive (commercial spelling)"}
+  gearbox:         {column: transmission, kind: text, label_ru: "Коробка", description: "Transmission: автомат, механика, вариатор, робот"}
+  gear_box_c:      {column: transmission, kind: text, label_ru: "Коробка передач", description: "Transmission (commercial spelling)"}
+  engine_volume:   {column: engine_volume_l, kind: float, label_ru: "Объем двигателя", description: "Engine displacement, litres (cars: parsed from `modification`, which states it)"}
+  horse_power:     {column: horse_power, kind: int, label_ru: "Мощность (л.с.)", description: "Engine power, metric hp (cars: parsed from `modification`; EV kW converted)"}
+  steering_wheel:  {column: steering_wheel, kind: text, label_ru: "Руль", description: "Steering wheel side: Слева (left) / Справа (right)"}
+  color:           {column: color, kind: text, label_ru: "Цвет", description: "Exterior colour"}
+
+  # condition & usage
+  condition:       {column: condition, kind: text, label_ru: "Состояние", description: "Condition: Новое, Идеальное, Хорошее, Вложений не требует, Аварийное…; Б/У for parts"}
+  condition_parts: {column: condition, kind: text, label_ru: "Состояние (запчасти)", description: "Condition of a part: Новое / Б/У"}
+  mileage:         {column: mileage, kind: mileage, label_ru: "Пробег", description: "Odometer reading"}
+  "km, mi":        {column: mileage_unit_choice, kind: int, label_ru: "Единица пробега", description: "Raw km/mi selector of the posting form (prefer mileage_unit)"}
+  body_review:     {column: body_inspection, kind: list, label_ru: "Осмотр кузова", description: "Seller's body inspection notes (repainted / replaced panels)"}
+
+  # registration & legal
+  Accounting:           {column: registration_country, kind: text, label_ru: "Учет (страна регистрации)", description: "Country where the vehicle is registered («Не стоит на учёте» = unregistered)"}
+  availibility:         {column: availability, kind: text, label_ru: "Наличие в Кыргызстане", description: "В наличии (in Kyrgyzstan) / В пути (in transit) / На заказ (to order, still abroad)"}
+  is_customs_cleared:   {column: customs_cleared, kind: bool, label_ru: "Растаможен в КР", description: "Customs-cleared in Kyrgyzstan"}
+  freshly_imported:     {column: freshly_imported, kind: bool, label_ru: "Свежепригнан", description: "Recently imported"}
+  tax_paid:             {column: tax_paid, kind: bool, label_ru: "Налог уплачен", description: "Vehicle tax paid"}
+  technical_inspection: {column: inspection_passed, kind: bool, label_ru: "Техосмотр пройден", description: "Technical inspection passed"}
+  vincode:              {column: vin, kind: text, label_ru: "VIN код", description: "VIN, if published"}
+  license_plate:        {column: license_plate, kind: text, label_ru: "Гос. номер", description: "Licence plate, if published"}
+  is_license_plate_hidden: {column: license_plate_hidden, kind: bool, label_ru: "Скрыть номер", description: "Seller chose to hide the plate"}
+  license_plate_blur:   {column: license_plate_blurred, kind: bool, label_ru: "Скрыть госномер на фото", description: "Plate blurred on the photos"}
+
+  # deal terms & price
+  exchange_option:          {column: exchange, kind: text, label_ru: "Возможность обмена", description: "Trade-in stance (Обмен не предлагать / Рассмотрю варианты / …)"}
+  is_installment_available: {column: installment_available, kind: bool, label_ru: "Возможность рассрочки", description: "Seller offers payment by instalments"}
+  is_autocredit_available:  {column: autocredit_available, kind: bool, label_ru: "Доступен автокредит", description: "Eligible for the site's partner car loan"}
+  credit_program:           {column: credit_program, kind: int, label_ru: "Кредит", description: "Loan programme id"}
+  credit_price:             {column: credit_price_text, kind: text, label_ru: "Доступно в кредит от", description: "Monthly loan payment as displayed (see credit_monthly_payment_kgs)"}
+  credit_short_price:       {column: credit_short_price_text, kind: text, label_ru: "От (цена в кредит)", description: "Short loan-price label as displayed"}
+  price:                    {column: price_attribute, kind: text, label_ru: "Цена", description: "Price as a form attribute (rare; the price columns are authoritative)"}
+  price_deviation:          {column: market_price, kind: market, label_ru: "Отклонение цены", description: "The site's market-price estimate for comparable cars"}
+  price_range:              {column: price_vs_market_pct, kind: float, label_ru: "Отклонение цены", description: "Deviation of the price from the site's market estimate, percent (negative = cheaper)"}
+  urgently:                 {column: marked_urgent, kind: bool, label_ru: "Срочно", description: "Seller ticked «Срочно» (urgent) on the form"}
+
+  # equipment — multi-select lists
+  configurations:   {column: options_configuration, kind: list, label_ru: "Комплектация", description: "Equipment list (электропакет, кондиционер, круиз-контроль, …)"}
+  exterior_options: {column: options_exterior, kind: list, label_ru: "Внешний вид", description: "Exterior options (литые диски, люк, рейлинги, …)"}
+  interior_options: {column: options_interior, kind: list, label_ru: "Салон", description: "Interior options (кожа, подогрев, …)"}
+  media_features:   {column: options_media, kind: list, label_ru: "Медиа", description: "Media options (USB, CarPlay, …)"}
+  safety_features:  {column: options_safety, kind: list, label_ru: "Безопасность", description: "Safety options (подушки, парктроник, камера, …)"}
+  featured_option:  {column: options_featured, kind: list, label_ru: "Опции", description: "Featured options used by the site's filters"}
+
+  # parts: tyres & rims
+  wheel_size:  {column: rim_diameter, kind: text, label_ru: "Диаметр диска", description: "Rim diameter (R15, R16, …)"}
+  wheel_pcd:   {column: rim_pcd, kind: text, label_ru: "Крепеж/Сверловка (PCD)", description: "Bolt pattern (5x112, …)"}
+  rims_type:   {column: rim_type, kind: text, label_ru: "Тип дисков", description: "Rim type (литые, штампованные, кованые)"}
+  tire_width:  {column: tire_width, kind: text, label_ru: "Ширина шины", description: "Tyre width, mm"}
+  tire_height: {column: tire_profile, kind: text, label_ru: "Профиль шины", description: "Tyre profile (aspect ratio)"}
+  tire_size:   {column: tire_diameter, kind: text, label_ru: "Диаметр шины", description: "Tyre rim diameter (R16, …)"}
+  tire_type:   {column: tire_type, kind: text, label_ru: "Тип шин", description: "Tyre type / season"}
+
+  # location & contact (feed core fields)
+  region:      {column: region, kind: text, label_ru: "Регион", description: "Oblast, or a country for vehicles abroad"}
+  city:        {column: city, kind: text, label_ru: "Город", description: "City / town / village"}
+  phone:       {column: phones, kind: list, label_ru: "Телефон", description: "Contact phone numbers"}
+  video_url:   {column: video_url, kind: text, label_ru: "Ссылка на видео", description: "Link to a video"}
+
+  # posting metadata
+  comment_permission:  {column: comment_permission, kind: text, label_ru: "Кто может комментировать", description: "Who may comment on the ad"}
+  deactivation_reason: {column: deactivation_reason, kind: text, label_ru: "Причина деактивации", description: "Why the ad was deactivated (sold, …) — empty for live ads"}
+  has_photo:           {column: has_photo, kind: bool, label_ru: "Есть фото", description: "The ad has photos (form flag)"}
+  "1":                 {column: attr_1, kind: int, label_ru: "-", description: "Unnamed internal attribute of the car form (id 111); meaning unknown"}

@@ -1,0 +1,63 @@
+# mashina.kg — every vehicle for sale in Bishkek, and nothing else.
+#
+#   make parsing_run            # full run (resumable; re-run to pick up new ads)
+#   make parsing_run LIMIT=100  # small test
+#
+# Sections: car (passenger), commercial (trucks, tractor units, trailers, buses,
+# vans), spec (cranes, excavators, loaders…). Add `moto` for motorcycles.
+
+categories_file: configs/categories/mashina.yaml
+
+scope:
+  sections: [car, commercial, spec]
+  deals: [sale]
+  city: Бишкек          # fixed: this parser refuses any other city
+  max_listings: null
+  max_pages_per_stream: null
+  discovery_passes: 2
+
+http:
+  workers: 6
+  timeout: 30
+  max_retries: 5
+  delay: 0.1
+  user_agent: "mashina-kg-parser/1.0 (academic research crawler; python-requests)"
+
+detail:
+  specs: true
+  comments: true
+
+catalog:
+  enabled: true
+
+multiprocessing:
+  enabled: true
+  processes: 4
+  threads_per_process: 4
+  chunk_size: 50
+
+images:
+  enabled: true
+  variant: large
+  max_per_listing: 5
+  inspect: true
+
+storage:
+  root: data
+
+dataset:
+  output_dir: hf_dataset
+  include_images: true
+  max_shard_size: 500MB
+  stream_upload: false
+  hub:
+    push: false
+    repo_id: null
+    private: true
+    token_env: HF_TOKEN
+
+logging:
+  level: INFO
+  dirname: logs
+  progress: true
+  color: true

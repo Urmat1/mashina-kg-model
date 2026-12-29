@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.jsonl
+logs/
+*.log
+data/
+hf_dataset/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+# extra run configs get their own storage / dataset roots
+data_*/
+hf_dataset_*/
+*_cache/
